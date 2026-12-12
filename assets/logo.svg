@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DEXS emblem: faceted antique-gold crown, four cut gems, oxblood aura. No neon. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" role="img" aria-label="DEXS crown emblem">
+  <defs>
+    <linearGradient id="goldBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F7E6B4"/>
+      <stop offset="0.28" stop-color="#E3C377"/>
+      <stop offset="0.58" stop-color="#C9A24A"/>
+      <stop offset="0.82" stop-color="#9C742A"/>
+      <stop offset="1" stop-color="#6E4C13"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF6D2"/>
+      <stop offset="0.5" stop-color="#EBD08C"/>
+      <stop offset="1" stop-color="#C39B44"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B0862F"/>
+      <stop offset="0.55" stop-color="#8A6320"/>
+      <stop offset="1" stop-color="#5E4110"/>
+    </linearGradient>
+    <linearGradient id="bandMetal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3DEA2"/>
+      <stop offset="0.35" stop-color="#D2AC58"/>
+      <stop offset="0.7" stop-color="#A87C2C"/>
+      <stop offset="1" stop-color="#6B4911"/>
+    </linearGradient>
+    <linearGradient id="edgeShine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFF8DC" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#FFF8DC" stop-opacity="0.15"/>
+      <stop offset="0.65" stop-color="#FFF8DC" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFF8DC" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <radialGradient id="ruby" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#FF8B95"/>
+      <stop offset="0.3" stop-color="#D9243F"/>
+      <stop offset="0.72" stop-color="#8E0A21"/>
+      <stop offset="1" stop-color="#4A0210"/>
+    </radialGradient>
+    <radialGradient id="emerald" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#8FF0C4"/>
+      <stop offset="0.35" stop-color="#1E9E6A"/>
+      <stop offset="0.75" stop-color="#0A5C3B"/>
+      <stop offset="1" stop-color="#032A1B"/>
+    </radialGradient>
+    <radialGradient id="sapphire" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#9CC4FF"/>
+      <stop offset="0.35" stop-color="#2C5CC4"/>
+      <stop offset="0.75" stop-color="#122C71"/>
+      <stop offset="1" stop-color="#061032"/>
+    </radialGradient>
+    <radialGradient id="amethyst" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#D9AEFF"/>
+      <stop offset="0.35" stop-color="#8A4BC9"/>
+      <stop offset="0.75" stop-color="#4A1C77"/>
+      <stop offset="1" stop-color="#220A38"/>
+    </radialGradient>
+
+    <radialGradient id="aura" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8E1024" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#6A0A1A" stop-opacity="0.55"/>
+      <stop offset="0.78" stop-color="#3E0510" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#2A030A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="drip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A8122B"/>
+      <stop offset="0.6" stop-color="#7A0A1E"/>
+      <stop offset="1" stop-color="#430511"/>
+    </linearGradient>
+
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="softer" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+
+    <clipPath id="crownClip">
+      <path d="M92 206 L100 126 L104 118 L128 150 L142 80 L158 150 L180 58 L202 150 L218 80 L232 150 L256 118 L260 126 L268 206 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- blood aura -->
+  <g opacity="0.9">
+    <ellipse cx="180" cy="196" rx="150" ry="120" fill="url(#aura)" filter="url(#softer)"/>
+    <ellipse cx="180" cy="168" rx="108" ry="96" fill="url(#aura)" filter="url(#soft)" opacity="0.75"/>
+    <path d="M120 214 C132 250 120 268 128 296 C136 270 150 258 146 224 Z" fill="#6E0A1B" opacity="0.35" filter="url(#soft)"/>
+    <path d="M232 210 C222 246 238 262 230 288 C220 262 210 252 214 220 Z" fill="#6E0A1B" opacity="0.3" filter="url(#soft)"/>
+  </g>
+
+  <!-- blood drips under the band -->
+  <g opacity="0.7">
+    <path d="M168 214 C170 236 163 246 168 262 C173 248 176 240 174 216 Z" fill="url(#drip)"/>
+    <path d="M198 214 C200 230 195 240 199 250 C204 240 205 228 203 216 Z" fill="url(#drip)" opacity="0.85"/>
+    <path d="M124 214 C126 226 121 232 124 240 C128 231 130 224 129 215 Z" fill="url(#drip)" opacity="0.6"/>
+  </g>
+
+  <!-- crown silhouette -->
+  <g filter="url(#drop)">
+    <path d="M92 206 L100 126 L104 118 L128 150 L142 80 L158 150 L180 58 L202 150 L218 80 L232 150 L256 118 L260 126 L268 206 Z"
+          fill="url(#goldBody)" stroke="#5B3D0C" stroke-width="1.2" stroke-linejoin="round"/>
+
+    <!-- facet shading, clipped to the silhouette -->
+    <g clip-path="url(#crownClip)">
+      <path d="M92 206 L100 126 L104 118 L128 150 L142 80 L158 150 L180 58 L180 206 Z" fill="url(#goldLight)" opacity="0.55"/>
+      <path d="M180 58 L202 150 L218 80 L232 150 L256 118 L260 126 L268 206 L180 206 Z" fill="url(#goldDark)" opacity="0.55"/>
+      <!-- vertical facet cuts -->
+      <path d="M128 150 L126 206 L140 206 L142 92 Z" fill="#7A5516" opacity="0.18"/>
+      <path d="M232 150 L234 206 L220 206 L218 92 Z" fill="#000000" opacity="0.14"/>
+      <path d="M158 150 L156 206 L166 206 L172 74 Z" fill="#FFF0BE" opacity="0.14"/>
+      <path d="M202 150 L204 206 L194 206 L188 74 Z" fill="#000000" opacity="0.10"/>
+      <!-- top rim light -->
+      <path d="M104 120 L128 150 L142 82 L180 60 L218 82 L232 150 L256 120 L254 132 L230 160 L218 96 L180 78 L142 96 L130 160 L106 132 Z"
+            fill="url(#edgeShine)" opacity="0.65"/>
+    </g>
+
+    <!-- band -->
+    <path d="M90 192 Q180 184 270 192 L270 210 Q180 202 90 210 Z" fill="url(#bandMetal)" stroke="#5B3D0C" stroke-width="1"/>
+    <path d="M90 192 Q180 184 270 192 L270 197 Q180 189 90 197 Z" fill="#FFF3CB" opacity="0.45"/>
+    <path d="M92 208 Q180 200 268 208 L268 220 Q180 212 92 220 Z" fill="#7A5516" opacity="0.55"/>
+    <path d="M96 219 Q180 211 264 219" fill="none" stroke="#3F2A06" stroke-width="1" opacity="0.7"/>
+
+    <!-- orb finials -->
+    <circle cx="104" cy="118" r="9.5" fill="url(#goldLight)" stroke="#5B3D0C" stroke-width="1"/>
+    <circle cx="142" cy="80" r="8" fill="url(#goldLight)" stroke="#5B3D0C" stroke-width="1"/>
+    <circle cx="218" cy="80" r="8" fill="url(#goldLight)" stroke="#5B3D0C" stroke-width="1"/>
+    <circle cx="256" cy="118" r="9.5" fill="url(#goldLight)" stroke="#5B3D0C" stroke-width="1"/>
+    <circle cx="180" cy="58" r="12" fill="url(#goldLight)" stroke="#5B3D0C" stroke-width="1.2"/>
+
+    <!-- gems: centre ruby on the tall spike -->
+    <circle cx="180" cy="58" r="7" fill="url(#ruby)"/>
+    <ellipse cx="178" cy="55.5" rx="2.4" ry="1.6" fill="#FFFFFF" opacity="0.85"/>
+
+    <!-- gems set in the band -->
+    <g stroke="#2E1B04" stroke-width="0.8">
+      <path d="M180 196 l8.5 9 -8.5 9 -8.5 -9 Z" fill="url(#ruby)"/>
+      <path d="M146 198 l7 7.5 -7 7.5 -7 -7.5 Z" fill="url(#emerald)"/>
+      <path d="M214 198 l7 7.5 -7 7.5 -7 -7.5 Z" fill="url(#sapphire)"/>
+      <path d="M112 201 l6 6.5 -6 6.5 -6 -6.5 Z" fill="url(#amethyst)"/>
+      <path d="M248 201 l6 6.5 -6 6.5 -6 -6.5 Z" fill="url(#amethyst)"/>
+    </g>
+    <g fill="#FFFFFF" opacity="0.75">
+      <ellipse cx="177.5" cy="203.5" rx="2.2" ry="1.4"/>
+      <ellipse cx="144" cy="204" rx="1.8" ry="1.2"/>
+      <ellipse cx="212" cy="204" rx="1.8" ry="1.2"/>
+      <ellipse cx="110.5" cy="206.5" rx="1.5" ry="1"/>
+      <ellipse cx="246.5" cy="206.5" rx="1.5" ry="1"/>
+    </g>
+
+    <!-- small gold rivets -->
+    <g fill="#F4E2AE" opacity="0.85">
+      <circle cx="128" cy="206" r="1.6"/>
+      <circle cx="164" cy="208" r="1.4"/>
+      <circle cx="196" cy="208" r="1.4"/>
+      <circle cx="232" cy="206" r="1.6"/>
+    </g>
+  </g>
+
+  <!-- hairline highlight across the very top of the tall spike -->
+  <path d="M176 47 L184 47 L186 62 L174 62 Z" fill="#FFFDF2" opacity="0.35"/>
+</svg>

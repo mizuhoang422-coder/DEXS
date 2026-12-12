@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dexs-token" content="__DEXS_TOKEN__">
+<title>DEXS — Bàn điều khiển hiệu năng</title>
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/features.css">
+</head>
+<body>
+
+<canvas class="embers" id="embers" aria-hidden="true"></canvas>
+<div class="noise" aria-hidden="true"></div>
+<div class="loader" id="loader" aria-hidden="true"><span></span></div>
+
+<div class="shell">
+
+  <!-- ───────────────────────── sidebar ───────────────────────── -->
+  <aside class="sidenav">
+    <div class="brand">
+      <img class="brand-crown" src="/assets/logo.svg" alt="Vương miện DEXS">
+      <div class="brand-word">DEXS</div>
+      <div class="brand-sub">Performance&nbsp;Suite</div>
+    </div>
+
+    <nav class="nav" aria-label="Khu vực chức năng">
+      <button class="nav-item is-active" data-view="overview" aria-label="Tổng quan" aria-current="page">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="6" height="6" rx="1"/><rect x="11.5" y="2.5" width="6" height="6" rx="1"/><rect x="2.5" y="11.5" width="6" height="6" rx="1"/><rect x="11.5" y="11.5" width="6" height="6" rx="1"/></svg>
+        <span>Tổng quan</span>
+      </button>
+      <button class="nav-item" data-view="processes" aria-label="Tiến trình">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14M3 10h14M3 13.5h9"/><circle cx="15" cy="13.5" r="1.6"/></svg>
+        <span>Tiến trình</span>
+        <em class="nav-badge" id="badgeProc">0</em>
+      </button>
+      <button class="nav-item" data-view="diagnose" aria-label="Chẩn đoán máy">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6"/><path d="M10 2.6v3M10 14.4v3M2.6 10h3M14.4 10h3"/><path d="M4.7 4.7l2.1 2.1M13.2 13.2l2.1 2.1M15.3 4.7l-2.1 2.1M6.8 13.2l-2.1 2.1"/></svg>
+        <span>Chẩn đoán</span>
+        <em class="nav-badge" id="badgeDiag">0</em>
+      </button>
+      <button class="nav-item" data-view="startup" aria-label="Quản lý khởi động">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2v7.2"/><path d="M6.2 5.4a6 6 0 1 0 7.6 0"/></svg>
+        <span>Khởi động</span>
+        <em class="nav-badge" id="badgeStart">0</em>
+      </button>
+      <button class="nav-item" data-view="riot" aria-label="Riot Mode">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6 4 4.9v5.3c0 3.2 2.4 5.9 6 7.2 3.6-1.3 6-4 6-7.2V4.9L10 2.6Z"/><path d="m7.4 9.9 1.9 1.9 3.4-3.6"/></svg>
+        <span>Riot Mode</span>
+      </button>
+      <div class="nav-sep" aria-hidden="true"><span>Tinh chỉnh</span></div>
+      <button class="nav-item" data-view="tweaks" aria-label="Tinh chỉnh hệ thống">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3"/><path d="M10 2.4v2.2M10 15.4v2.2M2.4 10h2.2M15.4 10h2.2M4.6 4.6l1.6 1.6M13.8 13.8l1.6 1.6M15.4 4.6l-1.6 1.6M6.2 13.8l-1.6 1.6"/></svg>
+        <span>Tinh chỉnh</span>
+        <em class="nav-badge" id="badgeTweak" hidden>0</em>
+      </button>
+      <button class="nav-item" data-view="network" aria-label="Tối ưu mạng">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.8 7.4a11 11 0 0 1 14.4 0"/><path d="M5.3 10.2a7 7 0 0 1 9.4 0"/><path d="M7.8 13a3.4 3.4 0 0 1 4.4 0"/><circle cx="10" cy="15.8" r="1.1"/></svg>
+        <span>Tối ưu mạng</span>
+      </button>
+      <button class="nav-item" data-view="chrome" aria-label="Tối ưu Chrome">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/><path d="M10 3h6.2M6.6 15.4 4.1 9.5M13.4 15.4l-2.5 5.9"/></svg>
+        <span>Tối ưu Chrome</span>
+      </button>
+      <button class="nav-item" data-view="footprint" aria-label="Dấu vết ứng dụng">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.4"/><path d="m12.8 12.8 4 4"/><path d="M6.7 8.8h4.2M8.8 6.7v4.2"/></svg>
+        <span>Dấu vết</span>
+      </button>
+      <div class="nav-sep" aria-hidden="true"><span>Bảo trì</span></div>
+      <button class="nav-item" data-view="rescan" aria-label="Quét lại tiến trình">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><circle cx="10" cy="10" r="2.2"/><path d="M10 3.6V1.8M10 18.2v-1.8M3.6 10H1.8M18.2 10h-1.8"/></svg>
+        <span>Quét lại</span>
+      </button>
+      <button class="nav-item" data-view="clean" aria-label="Dọn tệp tạm">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5h11l-1 10.2h-9L4.5 5.5Z"/><path d="M7.8 5.5V3.6h4.4v1.9"/><path d="M9 8.4v5M11 8.4v5"/></svg>
+        <span>Dọn tệp</span>
+      </button>
+      <button class="nav-item" data-view="log" aria-label="Nhật ký thao tác">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.5h12M4 8.5h12M4 12.5h8M4 16.5h5"/></svg>
+        <span>Nhật ký</span>
+      </button>
+    </nav>
+
+    <div class="sidenav-foot">
+      <button class="elevation" id="elevation" type="button" title="Xin quyền quản trị qua UAC">
+        <span class="elev-dot"></span>
+        <div>
+          <strong id="elevTitle">Đang kiểm tra</strong>
+          <small id="elevSub">quyền hệ thống</small>
+        </div>
+      </button>
+      <div class="verline">DEXS <span id="verNum">1.1.0</span> · Windows 11</div>
+    </div>
+  </aside>
+
+  <!-- ───────────────────────── main stage ───────────────────────── -->
+  <main class="stage">
+    <header class="stage-head">
+      <div class="head-title">
+        <div class="eyebrow" id="viewEyebrow">Trung tâm điều khiển</div>
+        <h1 id="viewTitle">Tổng quan</h1>
+      </div>
+      <div class="head-meta">
+        <div class="hostline">
+          <span id="hostName">—</span>
+          <i class="sep"></i>
+          <span id="osName">—</span>
+          <i class="sep"></i>
+          <span id="uptime">—</span>
+        </div>
+        <button class="update-pill" id="updatePill" hidden>
+          <span class="up-dot" aria-hidden="true"></span>
+          <span id="updatePillText">Có bản mới</span>
+        </button>
+        <button class="btn btn-quiet" id="refreshBtn" title="Đọc lại trạng thái máy">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 6.6A6.4 6.4 0 1 0 16.4 10"/><path d="M15.9 3.6v3.3h-3.3"/></svg>
+          <span>Làm mới</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="views" id="views">
+
+      <!-- ── overview ── -->
+      <section class="view is-active" data-view="overview">
+        <div class="metric-row">
+          <article class="metric">
+            <div class="metric-label">Bộ nhớ RAM</div>
+            <div class="metric-value"><span id="mRamUsed">—</span><small>/ <span id="mRamTotal">—</span> GB</small></div>
+            <div class="meter"><i id="mRamBar" style="width:0%"></i></div>
+            <div class="metric-foot" id="mRamFoot">Đang đọc…</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">Tải CPU</div>
+            <div class="metric-value"><span id="mCpu">—</span><small>%</small></div>
+            <div class="meter"><i id="mCpuBar" style="width:0%"></i></div>
+            <div class="metric-foot" id="mCpuFoot">—</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">Tiến trình</div>
+            <div class="metric-value"><span id="mProc">—</span><small>đang chạy</small></div>
+            <div class="metric-foot" id="mProcFoot">—</div>
+          </article>
+          <article class="metric">
+            <div class="metric-label">Khởi động cùng máy</div>
+            <div class="metric-value"><span id="mStart">—</span><small>mục đang bật</small></div>
+            <div class="metric-foot" id="mStartFoot">—</div>
+          </article>
+        </div>
+
+        <div class="split">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Hành động nhanh</h2>
+              <p>Mỗi nút đều có bản giải thích ở cột bên phải trước khi bạn bấm.</p>
+            </div>
+            <div class="action-list">
+              <button class="action-card" data-info="trim">
+                <span class="ac-icon">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15.2V9.4M7.6 15.2V4.8M12.2 15.2V7.6M16.8 15.2v-4"/></svg>
+                </span>
+                <span class="ac-text"><strong>Nén working set</strong><small>Trả RAM nhàn rỗi về hệ thống</small></span>
+                <span class="ac-go">→</span>
+              </button>
+              <button class="action-card" data-info="background">
+                <span class="ac-icon">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4.8h12v10.4H4z"/><path d="M4 8.4h12M8 8.4v6.8"/></svg>
+                </span>
+                <span class="ac-text"><strong>Tắt tiến trình nền an toàn</strong><small>Chỉ những mục DEXS xếp vào nhóm an toàn</small></span>
+                <span class="ac-go">→</span>
+              </button>
+              <button class="action-card" data-view-jump="clean">
+                <span class="ac-icon">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5.5h11l-1 10.2h-9L4.5 5.5Z"/><path d="M7.8 5.5V3.6h4.4v1.9"/></svg>
+                </span>
+                <span class="ac-text"><strong>Dọn tệp tạm</strong><small>Temp, cache trình duyệt, Delivery Optimization</small></span>
+                <span class="ac-go">→</span>
+              </button>
+              <button class="action-card" data-view-jump="riot">
+                <span class="ac-icon">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6 4 4.9v5.3c0 3.2 2.4 5.9 6 7.2 3.6-1.3 6-4 6-7.2V4.9L10 2.6Z"/></svg>
+                </span>
+                <span class="ac-text"><strong>Vào Riot Mode</strong><small>Kiểm tra Vanguard và tối ưu cho VALORANT</small></span>
+                <span class="ac-go">→</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel panel-advice">
+            <div class="panel-head">
+              <h2>Ghi nhận trên máy này</h2>
+              <p>DEXS đọc cấu hình thật, không đoán.</p>
+            </div>
+            <ul class="advice" id="adviceList"></ul>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Ngốn RAM nhiều nhất</h2>
+              <p>Sắp theo working set hiện tại.</p>
+            </div>
+            <button class="btn btn-quiet" data-view-jump="processes">Xem tất cả</button>
+          </div>
+          <div class="table-wrap">
+            <table class="grid" id="topMemTable">
+              <thead>
+                <tr><th class="col-name">Tiến trình</th><th class="num">RAM</th><th class="num">CPU</th><th>Nhãn</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ── diagnose ── -->
+      <section class="view" data-view="diagnose">
+        <div class="diag-hero">
+          <div class="diag-score">
+            <svg class="ring" viewBox="0 0 130 130" aria-hidden="true">
+              <circle class="ring-track" cx="65" cy="65" r="56"></circle>
+              <circle class="ring-fill" id="diagRing" cx="65" cy="65" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86"></circle>
+            </svg>
+            <div class="diag-score-text">
+              <strong id="diagScore">—</strong>
+              <small>điểm</small>
+            </div>
+          </div>
+          <div class="diag-summary">
+            <div class="diag-state" id="diagState">Đang quét máy…</div>
+            <p id="diagSummaryText">DEXS đọc cấu hình, dịch vụ, ổ đĩa, ứng dụng đã cài rồi đối chiếu với ngưỡng tối ưu. Kết quả tính từ chính máy này, nên chạy trên máy khác vẫn đúng.</p>
+            <div class="diag-pills" id="diagPills"></div>
+            <div class="diag-actions">
+              <button class="btn btn-gold" id="diagScan">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.6 6.6A6.4 6.4 0 1 0 16.4 10"/><path d="M15.9 3.6v3.3h-3.3"/></svg>
+                <span>Quét lại toàn bộ</span>
+              </button>
+              <button class="btn btn-quiet" id="diagFixSafe">Áp dụng mục an toàn</button>
+              <button class="btn btn-quiet" id="diagElevate">Xin quyền quản trị</button>
+            </div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Đề xuất cho máy này</h2>
+              <p id="diagFindCount">—</p>
+            </div>
+            <div class="chips" id="diagFilter">
+              <button class="chip is-active" data-sev="all">Tất cả</button>
+              <button class="chip" data-sev="critical">Cần xử lý</button>
+              <button class="chip" data-sev="warn">Nên tối ưu</button>
+              <button class="chip" data-sev="info">Ghi nhận</button>
+              <button class="chip" data-sev="ok">Đã ổn</button>
+            </div>
+          </div>
+          <div class="finding-list" id="findingList">
+            <div class="finding-empty">Đang đọc máy… lần quét đầu mất khoảng 10–20 giây.</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Hồ sơ máy</h2>
+              <p>Dữ liệu thật đọc lúc quét — dùng để đối chiếu khi cho máy khác dùng.</p>
+            </div>
+            <button class="btn btn-quiet" id="diagCopy">Sao chép hồ sơ</button>
+          </div>
+          <div class="profile-grid" id="profileGrid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h2>Ứng dụng đã cài</h2>
+              <p id="appCount">—</p>
+            </div>
+            <div class="search search-sm">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.2"/><path d="m13 13 3.6 3.6"/></svg>
+              <input id="appSearch" type="search" placeholder="Lọc theo tên hoặc hãng…" autocomplete="off">
+            </div>
+          </div>
+          <div class="table-wrap app-wrap">
+            <table class="grid" id="appTable">
+              <thead><tr><th>Ứng dụng</th><th>Hãng</th><th class="num">Dung lượng</th><th>Cài lúc</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ── processes ── -->
+      <section class="view" data-view="processes">
+        <div class="toolbar">
+          <div class="search">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.2"/><path d="m13 13 3.6 3.6"/></svg>
+            <input id="procSearch" type="search" placeholder="Tìm theo tên hoặc đường dẫn…" autocomplete="off">
+          </div>
+          <div class="chips" id="procFilters">
+            <button class="chip is-active" data-filter="all">Tất cả</button>
+            <button class="chip" data-filter="safe">Nên tắt</button>
+            <button class="chip" data-filter="caution">Cẩn thận</button>
+            <button class="chip" data-filter="protected">Bảo vệ</button>
+            <button class="chip" data-filter="riot">Riot</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-quiet" id="selectSafeBtn">Chọn nhóm an toàn</button>
+            <button class="btn btn-danger-ghost" id="killSelectedBtn" disabled>Kết thúc đã chọn</button>
+          </div>
+        </div>
+
+        <div class="notice" id="procNotice">
+          <span class="notice-mark">!</span>
+          <p>DEXS chặn cứng các tiến trình lõi Windows và toàn bộ Riot/Vanguard. Nhãn “Bảo vệ” không thể bấm kết thúc.</p>
+        </div>
+
+        <section class="panel panel-flush">
+          <div class="table-wrap">
+            <table class="grid grid-proc" id="procTable">
+              <thead>
+                <tr>
+                  <th class="col-check"><input type="checkbox" id="checkAll" aria-label="Chọn tất cả"></th>
+                  <th>Tiến trình</th>
+                  <th class="num">PID</th>
+                  <th class="num">RAM</th>
+                  <th class="num">CPU</th>
+                  <th>Nhãn</th>
+                  <th class="col-act">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span id="procCount">—</span>
+            <span class="hint">Bấm vào một dòng để đọc giải thích ở cột phải.</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- ── startup ── -->
+      <section class="view" data-view="startup">
+        <div class="toolbar">
+          <div class="chips" id="startTabs">
+            <button class="chip is-active" data-kind="all">Tất cả</button>
+            <button class="chip" data-kind="registry">Registry Run</button>
+            <button class="chip" data-kind="folder">Thư mục Startup</button>
+            <button class="chip" data-kind="task">Tác vụ</button>
+            <button class="chip" data-kind="service">Dịch vụ</button>
+          </div>
+          <div class="toolbar-right">
+            <button class="btn btn-quiet" id="backupBtn">Bản sao lưu</button>
+          </div>
+        </div>
+
+        <div class="notice">
+          <span class="notice-mark">!</span>
+          <p>Tắt (không xoá) là lựa chọn mặc định. Mọi mục bị tắt hoặc xoá đều được DEXS lưu bản sao lưu để khôi phục.</p>
+        </div>
+
+        <section class="panel panel-flush">
+          <div class="table-wrap">
+            <table class="grid grid-start" id="startTable">
+              <thead>
+                <tr>
+                  <th>Mục khởi động</th>
+                  <th>Nguồn</th>
+                  <th>Lệnh</th>
+                  <th>Ảnh hưởng</th>
+                  <th>Trạng thái</th>
+                  <th class="col-act">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="table-foot"><span id="startCount">—</span></div>
+        </section>
+
+        <section class="panel" id="backupPanel" hidden>
+          <div class="panel-head panel-head-row">
+            <div><h2>Bản sao lưu khởi động</h2><p>DEXS giữ nguyên lệnh gốc để khôi phục bất cứ lúc nào.</p></div>
+            <button class="btn btn-quiet" id="backupClose">Đóng</button>
+          </div>
+          <div class="table-wrap">
+            <table class="grid" id="backupTable">
+              <thead><tr><th>Mục</th><th>Loại</th><th>Lệnh gốc</th><th>Thời điểm</th><th class="col-act"></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <!-- ── riot ── -->
+      <section class="view" data-view="riot">
+        <div class="riot-hero">
+          <div class="riot-badge">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6 4 4.9v5.3c0 3.2 2.4 5.9 6 7.2 3.6-1.3 6-4 6-7.2V4.9L10 2.6Z"/><path d="m7.4 9.9 1.9 1.9 3.4-3.6"/></svg>
+          </div>
+          <div class="riot-copy">
+            <div class="eyebrow">Chế độ chuyên biệt</div>
+            <h2>Riot Mode</h2>
+            <p>Kiểm tra Vanguard trước, tối ưu sau. DEXS không bao giờ kill <code>vgc</code>, <code>vgk</code>, <code>vgtray</code>, <code>RiotClientServices</code> hay <code>VALORANT</code>, và không hạ ưu tiên của chúng.</p>
+          </div>
+          <div class="riot-status" id="riotStatus">
+            <div class="rs-row"><span>vgc</span><strong id="rsVgc">—</strong></div>
+            <div class="rs-row"><span>vgk</span><strong id="rsVgk">—</strong></div>
+            <div class="rs-row"><span>Tiến trình Riot</span><strong id="rsProcs">—</strong></div>
+          </div>
+        </div>
+
+        <div class="split split-wide">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Chạy tối ưu</h2>
+              <p>Các bước dưới đây chạy tuần tự và trả về bằng chứng cho từng bước.</p>
+            </div>
+            <label class="switch-row">
+              <input type="checkbox" id="riotStopBg" checked>
+              <span>Tắt tiến trình nền không liên quan (OneDrive, Game Bar, Teams…) trước khi vào trận</span>
+            </label>
+            <button class="btn btn-gold btn-lg" id="riotRun">Kích hoạt Riot Mode</button>
+            <div class="run-log" id="riotLog" hidden></div>
+          </section>
+
+          <section class="panel panel-protect">
+            <div class="panel-head">
+              <h2>Danh sách bảo vệ</h2>
+              <p>Những tiến trình dưới đây bị chặn cứng, kể cả khi bạn chọn tất cả.</p>
+            </div>
+            <ul class="protect-list" id="riotProtectList"></ul>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Vì sao không được tắt Vanguard</h2></div>
+          <div class="explain-grid">
+            <div class="explain">
+              <span class="ex-k">vgc</span>
+              <p>Dịch vụ kernel-level của Vanguard. Ở chế độ <em>Automatic</em>, Windows nạp nó trước khi phiên đăng nhập của bạn hoàn tất. Tắt dịch vụ này khiến VALORANT báo lỗi VAN và đóng game.</p>
+            </div>
+            <div class="explain">
+              <span class="ex-k">vgk</span>
+              <p>Driver chống gian lận nạp lúc boot. Nó không thể “khởi động lại” giữa phiên — chỉ nạp lại sau khi reboot, nên kill là mất cả buổi chơi.</p>
+            </div>
+            <div class="explain">
+              <span class="ex-k">Ưu tiên CPU</span>
+              <p>Hạ ưu tiên Vanguard làm nó chậm xác thực và có thể khiến game bị kick giữa trận. DEXS chỉ nâng ưu tiên tiến trình game, không đụng Vanguard.</p>
+            </div>
+            <div class="explain">
+              <span class="ex-k">Điều DEXS được phép</span>
+              <p>Đọc trạng thái, đảm bảo dịch vụ ở <em>Automatic</em>, nâng ưu tiên tiến trình game, và tắt các ứng dụng nền hoàn toàn không liên quan.</p>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ── rescan ── -->
+      <!-- ── tweaks ── -->
+      <section class="view" data-view="tweaks">
+        <div class="tool-row">
+          <div class="chips" id="tweakGroups"></div>
+          <button class="btn btn-quiet" id="tweakUndoAll">Hoàn tác tất cả</button>
+        </div>
+        <div class="notice">
+          <span class="notice-mark">i</span>
+          <p>Mỗi mục ghi rõ nó làm gì, mất gì và đổi cái gì trên máy này. Lần đầu bật, DEXS sao lưu giá trị registry/dịch vụ gốc để hoàn tác về đúng trạng thái trước đó.</p>
+        </div>
+        <div class="tweak-grid" id="tweakGrid"></div>
+      </section>
+
+      <!-- ── network ── -->
+      <section class="view" data-view="network">
+        <div class="duo">
+          <section class="panel net-hero">
+            <div class="net-dial" id="netDial" style="--score:0">
+              <div class="net-dial-in"><strong id="netScore">—</strong><small>điểm mạng</small></div>
+            </div>
+            <div class="net-hero-body">
+              <div class="eyebrow">Chẩn đoán độ trễ</div>
+              <h2 id="netHeadline">Đang đo máy này…</h2>
+              <p id="netSummaryText">Ping router, ping internet, phân giải DNS và sóng Wi-Fi — số đo thật, không phải ước lượng.</p>
+              <div class="diag-actions">
+                <button class="btn btn-gold" id="netScanBtn">Quét lại</button>
+                <button class="btn btn-quiet" id="netWinsockBtn" title="Đặt lại ngăn xếp TCP/IP của Windows">Reset Winsock</button>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Wi-Fi &amp; card mạng</h2><p>Thông số liên kết thực của adapter đang giữ default route.</p></div>
+            <div class="kv-list" id="netWifi"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><h2>Phát hiện</h2><p id="netFindCount">—</p></div>
+          <div class="finding-list" id="netFindings"></div>
+        </section>
+        <section class="panel" id="netToolCard" hidden></section>
+      </section>
+
+      <!-- ── chrome ── -->
+      <section class="view" data-view="chrome">
+        <div class="stat-row" id="chromeStats"></div>
+        <div class="duo">
+          <section class="panel">
+            <div class="panel-head"><h2>RAM theo loại process</h2><p>Mỗi tab, extension và GPU worker là một process riêng.</p></div>
+            <div class="split-list" id="chromeSplit"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2>Hồ sơ &amp; extension</h2><p id="chromeExtSummary">—</p></div>
+            <div class="ext-list" id="chromeExt"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><h2>Phát hiện</h2><p id="chromeFindCount">—</p></div>
+          <div class="finding-list" id="chromeFindings"></div>
+        </section>
+        <section class="panel" id="chromeActions" hidden></section>
+      </section>
+
+      <!-- ── footprint ── -->
+      <section class="view" data-view="footprint">
+        <section class="panel">
+          <div class="panel-head"><h2>Tìm ứng dụng</h2><p>Tìm theo tên trong registry gỡ cài đặt và ứng dụng Store.</p></div>
+          <div class="fp-search">
+            <input id="fpQuery" type="search" placeholder="Ví dụ: discord, steam, riot…" autocomplete="off">
+            <button class="btn btn-gold" id="fpSearchBtn">Tìm</button>
+          </div>
+          <div class="fp-results" id="fpResults"><div class="empty-hint">Nhập ít nhất 2 ký tự rồi Enter. Kết quả đọc trực tiếp từ registry của máy này.</div></div>
+        </section>
+        <section class="panel" id="fpTracePanel" hidden>
+          <div class="panel-head-row">
+            <div class="panel-head"><h2 id="fpTraceTitle">Dấu vết</h2><p id="fpTraceSub">—</p></div>
+            <div class="fp-actions">
+              <button class="btn btn-quiet" id="fpUninstall">Gỡ bằng trình gốc</button>
+              <button class="btn btn-danger-ghost" id="fpQuarantine">Dọn vào cách ly</button>
+            </div>
+          </div>
+          <div class="stat-row" id="fpStats"></div>
+          <div class="fp-lists" id="fpLists"></div>
+          <div class="fp-restore" id="fpRestore" hidden></div>
+        </section>
+      </section>
+
+      <section class="view" data-view="rescan">
+        <div class="panel panel-baseline">
+          <div class="baseline-copy">
+            <div class="eyebrow">So sánh trạng thái</div>
+            <h2 id="baselineTitle">Chưa có mốc so sánh</h2>
+            <p id="baselineSub">Đặt mốc ngay bây giờ, sau đó bấm quét lại để xem tiến trình nào mới xuất hiện.</p>
+          </div>
+          <div class="baseline-actions">
+            <button class="btn btn-quiet" id="rescanBtn">Quét lại</button>
+            <button class="btn btn-gold" id="baselineBtn">Đặt mốc mới</button>
+          </div>
+        </div>
+
+        <section class="panel panel-flush">
+          <div class="panel-head panel-head-row panel-head-inset">
+            <div><h2>Tiến trình mới</h2><p id="rescanSummary">—</p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="grid" id="rescanTable">
+              <thead><tr><th>Tiến trình</th><th class="num">PID</th><th class="num">RAM</th><th class="num">CPU</th><th>Nhãn</th><th class="col-act"></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><h2>Đã biến mất kể từ mốc</h2></div>
+          <div class="gone-list" id="goneList"><span class="muted">—</span></div>
+        </section>
+      </section>
+
+      <!-- ── clean ── -->
+      <section class="view" data-view="clean">
+        <div class="split split-stack">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Tệp tạm có thể xoá</h2>
+              <p>Chỉ những thư mục an toàn. Không đụng tới Windows Update đã cài hay file người dùng.</p>
+            </div>
+            <div class="table-wrap">
+              <table class="grid" id="cleanTable">
+                <thead><tr><th>Thư mục</th><th class="num">Dung lượng</th><th class="num">Số tệp</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="clean-foot">
+              <div class="clean-total"><span>Tổng</span><strong id="cleanTotal">—</strong></div>
+              <button class="btn btn-gold" id="cleanRun">Dọn ngay</button>
+            </div>
+          </section>
+
+          <section class="panel panel-advice">
+            <div class="panel-head"><h2>An toàn ở mức nào</h2></div>
+            <ul class="advice">
+              <li class="advice-item tone-info"><span class="ai-mark"></span><div><strong>Temp</strong><p>Ứng dụng đang mở có thể tạo lại file ngay sau khi xoá. Không ảnh hưởng dữ liệu đã lưu.</p></div></li>
+              <li class="advice-item tone-info"><span class="ai-mark"></span><div><strong>Thumbnail cache</strong><p>Windows dựng lại ảnh thu nhỏ khi bạn mở thư mục. Chậm vài giây ở lần đầu.</p></div></li>
+              <li class="advice-item tone-info"><span class="ai-mark"></span><div><strong>Delivery Optimization</strong><p>Cache bản cập nhật đã tải. Xoá xong Windows có thể tải lại nếu cần.</p></div></li>
+              <li class="advice-item tone-warn"><span class="ai-mark"></span><div><strong>Không bao gồm</strong><p>Recycle Bin, thư mục tải xuống, tài liệu, và bản cập nhật đang chờ cài. DEXS không xoá những thứ đó.</p></div></li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- ── log ── -->
+      <section class="view" data-view="log">
+        <section class="panel panel-flush">
+          <div class="panel-head panel-head-row panel-head-inset">
+            <div><h2>Nhật ký thao tác</h2><p>Mọi hành động ghi vào <code>data/action-log.jsonl</code>.</p></div>
+            <button class="btn btn-quiet" id="logReload">Đọc lại</button>
+          </div>
+          <div class="table-wrap">
+            <table class="grid" id="logTable">
+              <thead><tr><th>Thời điểm</th><th>Hành động</th><th>Đối tượng</th><th>Kết quả</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ───────────────────────── info rail ───────────────────────── -->
+  <aside class="inforail" id="inforail" aria-live="polite">
+    <div class="rail-head">
+      <div>
+        <div class="eyebrow">Giải thích</div>
+        <h2 id="railTitle">Cách DEXS hoạt động</h2>
+      </div>
+      <button class="icon-btn" id="railBack" title="Quay lại hướng dẫn" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4 6 10l6 6"/></svg>
+      </button>
+    </div>
+    <div class="rail-body" id="railBody"></div>
+  </aside>
+</div>
+
+<!-- toasts -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- confirm -->
+<dialog class="confirm" id="confirmDlg">
+  <form method="dialog" class="confirm-inner">
+    <div class="eyebrow" id="cfEyebrow">Xác nhận</div>
+    <h2 id="cfTitle">—</h2>
+    <div class="cf-body" id="cfBody"></div>
+    <label class="cf-check">
+      <input type="checkbox" id="cfAck">
+      <span id="cfAckLabel">Tôi đã đọc phần giải thích ở trên.</span>
+    </label>
+    <div class="cf-actions">
+      <button class="btn btn-quiet" value="cancel" id="cfCancel">Huỷ</button>
+      <button class="btn btn-danger" value="ok" id="cfOk" disabled>Xác nhận</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- update -->
+<dialog class="confirm update-dlg" id="updateDlg">
+  <div class="confirm-inner">
+    <div class="eyebrow">Cập nhật DEXS</div>
+    <h2 id="updTitle">Cập nhật</h2>
+    <div class="cf-body">
+      <p id="updMeta">—</p>
+      <ul class="upd-notes" id="updNotes"></ul>
+      <div class="upd-feed">
+        <label for="updFeed">Feed manifest (JSON)</label>
+        <div class="upd-feed-row">
+          <input id="updFeed" type="url" placeholder="https://…/update.json" autocomplete="off">
+          <button class="btn btn-quiet" id="updFeedSave" type="button">Lưu</button>
+        </div>
+        <p class="muted" id="updFeedNote">Để trống thì DEXS đọc update.json ngay trong thư mục cài đặt.</p>
+      </div>
+      <p class="muted" id="updState"></p>
+    </div>
+    <div class="cf-actions">
+      <button class="btn btn-quiet" id="updClose" type="button">Đóng</button>
+      <button class="btn btn-gold" id="updDownload" type="button" disabled>Tải bản mới</button>
+      <button class="btn btn-gold" id="updApply" type="button" hidden>Áp dụng &amp; khởi động lại</button>
+    </div>
+  </div>
+</dialog>
+
+<script>window.__dexsBootHash = location.hash;</script>
+<script src="/app.js"></script>
+<script src="/features-ui.js"></script>
+</body>
+</html>

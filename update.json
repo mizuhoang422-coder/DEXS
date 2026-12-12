@@ -1,0 +1,16 @@
+{
+  "version": "1.1.0",
+  "published": "2026-12-12",
+  "notes": [
+    "Them tab Tinh chinh: 23 tweak co giai thich, tu sao luu registry/dich vu va hoan tac tung muc.",
+    "Them trinh cap nhat: doc manifest, hien changelog, tai goi va xac minh SHA-256 truoc khi cai.",
+    "Them Do dau vet ung dung: tim file, registry, service, scheduled task, tien trinh; don vao vung cach ly co restore.ps1.",
+    "Them Toi uu mang: do ping gateway/internet, DNS, song Wi-Fi, TCP autotuning; sua tung nguon loi va co duong lui.",
+    "Them Toi uu Chrome: doc process/renderer/GPU, extension nen, cache; chi xoa cache khi Chrome da dong.",
+    "Riot Mode: them pre-flight Vanguard, GPU preference, fullscreen optimization, overlay, power plan."
+  ],
+  "url": "",
+  "sha256": "3909916865c9c1c571d8c09841f7622ccaadf9584c1ebe9461eeacc4624a4f68",
+  "size": 25392073,
+  "mandatory": false
+}

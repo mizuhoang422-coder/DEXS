@@ -1,0 +1,16 @@
+# Dữ liệu chạy trên máy local: token phiên, log, quarantine, cache WebView2
+data/
+
+# Node runtime đóng gói (~90 MB). Tự đặt node.exe vào runtime/ hoặc cài Node.js.
+runtime/
+
+# Gói phát hành (ZIP)
+dist/
+
+# SDK WebView2 đã giải nén + bản thử nghiệm
+shell/webview2/
+shell/poc/
+shell/*.nupkg
+
+# Log
+*.log
